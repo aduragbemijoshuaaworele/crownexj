@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="favicon.png=" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - CrownexJ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* CONTACT PAGE ONLY */
+    body.contact-page .contact-shell {
+      padding-top: 24px;
+      padding-bottom: 80px;
+    }
+
+    body.contact-page .contact-top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #061018;
+      background: linear-gradient(135deg, #7be7ff, #ffc947);
+      box-shadow: 0 12px 35px rgba(54, 207, 255, 0.22);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    body.contact-page .contact-top-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(54, 207, 255, 0.28);
+    }
+
+    body.contact-page .contact-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 40px;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at top left, rgba(123, 231, 255, 0.16), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255, 201, 71, 0.14), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.28);
+      margin-bottom: 34px;
+    }
+
+    body.contact-page .contact-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(123, 231, 255, 0.05), transparent 45%),
+        linear-gradient(315deg, rgba(255, 201, 71, 0.05), transparent 40%);
+      pointer-events: none;
+    }
+
+    body.contact-page .contact-hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    body.contact-page .contact-hero .section-label {
+      margin-bottom: 18px;
+    }
+
+    body.contact-page .contact-hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+      max-width: 11ch;
+    }
+
+    body.contact-page .contact-hero p {
+      font-size: 18px;
+      color: rgba(226, 232, 240, 0.78);
+      max-width: 620px;
+    }
+
+    body.contact-page .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      margin-top: 10px;
+      margin-bottom: 34px;
+    }
+
+    body.contact-page .contact-card {
+      padding: 30px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.24);
+    }
+
+    body.contact-page .contact-card h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    body.contact-page .contact-card .muted {
+      color: rgba(226, 232, 240, 0.72);
+      margin-bottom: 22px;
+    }
+
+    body.contact-page .contact-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    body.contact-page .contact-form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    body.contact-page .contact-card input,
+    body.contact-page .contact-card textarea,
+    body.contact-page .contact-card select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px 16px;
+      outline: none;
+    }
+
+    body.contact-page .contact-card textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    body.contact-page .contact-card input::placeholder,
+    body.contact-page .contact-card textarea::placeholder,
+    body.contact-page .contact-card select {
+      color: rgba(226, 232, 240, 0.55);
+    }
+
+    body.contact-page .contact-submit {
+      margin-top: 10px;
+    }
+
+    body.contact-page .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    body.contact-page .contact-info-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    body.contact-page .contact-info-item:last-child {
+      border-bottom: none;
+    }
+
+    body.contact-page .contact-info-item i {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.05);
+      color: #a8f0ff;
+      flex-shrink: 0;
+    }
+
+    body.contact-page .contact-info-item span {
+      display: block;
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.6);
+      margin-bottom: 4px;
+    }
+
+    body.contact-page .contact-info-item strong {
+      font-size: 15px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    body.contact-page .contact-note {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: rgba(226, 232, 240, 0.72);
+    }
+
+    body.contact-page .contact-faq {
+      margin-top: 10px;
+      margin-bottom: 34px;
+    }
+
+    body.contact-page .contact-faq-head {
+      max-width: 700px;
+      margin-bottom: 22px;
+    }
+
+    body.contact-page .contact-faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    body.contact-page .contact-faq-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+    }
+
+    body.contact-page .contact-faq-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    body.contact-page .contact-faq-card p {
+      color: rgba(226, 232, 240, 0.72);
+      font-size: 15px;
+    }
+
+    body.contact-page .contact-cta-box {
+      padding: 46px 28px;
+      border-radius: 30px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top center, rgba(54,207,255,0.14), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.26);
+    }
+
+    body.contact-page .contact-cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    body.contact-page .contact-cta-box p {
+      color: rgba(226, 232, 240, 0.72);
+      max-width: 680px;
+      margin: 0 auto 22px;
+    }
+
+    @media (max-width: 980px) {
+      body.contact-page .contact-grid,
+      body.contact-page .contact-faq-grid,
+      body.contact-page .contact-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.contact-page .contact-hero {
+        padding: 72px 24px;
+      }
+
+      body.contact-page .contact-hero h1 {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      body.contact-page .contact-top-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="contact-page">
+
+  <div class="container contact-shell">
+
+    <header class="navbar">
+      <div class="logo"><img src="image/logo.png" alt="CrownexJ logo"></div>
+      <div class="menu-toggle">☰</div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <a href="#contact-form" class="contact-top-btn">Start Project</a>
+    </header>
+
+    <section class="contact-hero fade">
+      <div class="contact-hero-content">
+        <span class="section-label">Contact</span>
+        <h1>Let’s talk about your project</h1>
+        <p>
+          Tell us what you need and we’ll guide you toward the right website,
+          landing page, or brand growth direction for your business.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-grid fade">
+      <div class="contact-card" id="contact-form">
+        <h2>Send a message</h2>
+        <p class="muted">Share a quick brief and we’ll reply with the best next step for your brand.</p>
+
+        <form action="https://formspree.io/f/mreopwwd" method="POST">
+          <div class="contact-form-grid">
+            <div>
+              <input type="text" name="name" placeholder="Name">
+            </div>
+            <div>
+              <input type="email" name="email" placeholder="Email">
+            </div>
+            <div>
+              <input type="text" name="business" placeholder="Business Name">
+            </div>
+            <div>
+              <select name="service">
+                <option selected disabled>Service Needed</option>
+                <option>Website Design</option>
+                <option>Landing Page</option>
+                <option>Social Media Growth</option>
+              </select>
+            </div>
+            <div class="full">
+              <textarea name="message" placeholder="Tell us about your project"></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn-primary contact-submit" type="submit">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-card">
+        <h2>Contact details</h2>
+        <p class="muted">Prefer direct contact? Reach out through any of these channels.</p>
+
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <i class="fa-regular fa-envelope"></i>
+            <div>
+              <span>Email</span>
+              <strong>Crownexjagency@gmail.com</strong>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <i class="fa-brands fa-instagram"></i>
+            <div>
+              <span>Instagram</span>
+              <strong>crownexj_agency</strong><a href="https://instagram.com/crownexj_agency" target="_blank" class="Instagram"> </a>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <span>WhatsApp</span>
+              <strong>+2348107110924</strong>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <i class="fa-regular fa-clock"></i>
+            <div>
+              <span>Response time</span>
+              <strong>Within 12 hours</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-note">
+          Tell us what you need, what kind of business you run, and what result you want so we can guide you properly.
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-faq fade">
+      <div class="contact-faq-head">
+        <span class="section-label">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+
+      <div class="contact-faq-grid">
+        <div class="contact-faq-card">
+          <h3>How long does a website take?</h3>
+          <p>Most website projects take around 3 to 7 days depending on the scope and content.</p>
+        </div>
+
+        <div class="contact-faq-card">
+          <h3>Do you work with personal brands?</h3>
+          <p>Yes. We work with businesses, creators, agencies, and personal brands.</p>
+        </div>
+
+        <div class="contact-faq-card">
+          <h3>Can I request a custom design?</h3>
+          <p>Yes. Every project can be tailored to your brand style, audience, and goals.</p>
+        </div>
+
+        <div class="contact-faq-card">
+          <h3>Do you also help with social media?</h3>
+          <p>Yes. We also help with positioning, page direction, and brand consistency.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade">
+      <div class="contact-cta-box">
+        <h2>Ready to get started?</h2>
+        <p>Let’s build something clean, modern, and designed to help your brand convert better online.</p>
+        <a href="#contact-form" class="btn btn-primary">Send Message</a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="image/logo.png" alt="CrownexJ logo" />
+        <p>Websites that bring clients</p>
+      </div>
+
+      <div>
+        <h4>Pages</h4>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="services.html">Services</a></p>
+        <p><a href="portfolio.html">Portfolio</a></p>
+        <p><a href="about.html">About</a></p>
+        <p><a href="contact.html">Contact</a></p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Connect with us</h4>
+        <div class="footer-socials">
+          <a href="https://instagram.com/crownexj_agency" target="_blank" class="social-icon" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="mailto:crownexjagency@gmail.com" class="social-icon" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Let’s build</h4>
+        <p>Need a modern website that reflects your brand properly? Let’s talk.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+  <p>© <span id="year"></span> CrownexJ • All rights reserved</p>
+</div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
